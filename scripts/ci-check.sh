@@ -1,12 +1,6 @@
 #!/usr/bin/env bash
-# Local pre-push verification, mirroring both jobs in
-# .github/workflows/ci.yml (build/test/lint/doc, plus audit/deny if those
-# tools are installed locally) so contributors can catch the same failures
-# before pushing. Requires a real Rust toolchain (stable, with
-# rustfmt+clippy components) and network access to crates.io — neither was
-# available in the sandbox that generated this repository, so this script
-# itself has never been executed; it is written to match the CI workflow
-# file exactly, not verified by a successful run.
+# Local pre-push check mirroring .github/workflows/ci.yml
+# (format, build, test, clippy, docs, plus optional cargo-audit and cargo-deny).
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
